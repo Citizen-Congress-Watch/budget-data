@@ -1,8 +1,9 @@
 """Statistics calculation module for budget proposals."""
 
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional, Set
 from collections import defaultdict
 
+PRIMARY_PROPOSAL_TYPE_PRIORITY = ("reduce", "freeze", "other")
 
 class ProposalStats:
     """Container for proposal statistics."""
@@ -25,19 +26,37 @@ class ProposalStats:
         }
 
 
+def determine_primary_proposal_type(proposal_types: Set[str]) -> Optional[str]:
+    """
+    Determine which proposal type should be used for counting purposes.
+    Types have a defined priority to ensure each proposal is counted once.
+    """
+    for proposal_type in PRIMARY_PROPOSAL_TYPE_PRIORITY:
+        if proposal_type in proposal_types:
+            return proposal_type
+    return None
+
+
 def add_proposal_to_stats(stats: ProposalStats, proposal: Dict[str, Any]) -> None:
     """Add a proposal's data to statistics."""
-    proposal_types = proposal.get("proposalTypes", []) or []
+    raw_types = proposal.get("proposalTypes", []) or []
+    proposal_types = {proposal_type for proposal_type in raw_types if proposal_type}
+    primary_type = determine_primary_proposal_type(proposal_types)
     
     if "reduce" in proposal_types:
-        stats.reduction_count += 1
         stats.reduction_amount += proposal.get("reductionAmount") or 0.0
     
     if "freeze" in proposal_types:
-        stats.freeze_count += 1
         stats.freeze_amount += proposal.get("freezeAmount") or 0.0
     
-    if "other" in proposal_types:
+    if primary_type == "reduce":
+        stats.reduction_count += 1
+    elif primary_type == "freeze":
+        stats.freeze_count += 1
+    elif primary_type == "other":
+        stats.other_count += 1
+    elif proposal_types:
+        # Fallback for unexpected proposal types to keep totals consistent
         stats.other_count += 1
 
 

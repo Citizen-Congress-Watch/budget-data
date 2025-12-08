@@ -49,8 +49,8 @@ cp .env.example .env
 Create a `.env` file with the following variables:
 
 ```env
-# GraphQL API Configuration
-GRAPHQL_ENDPOINT=https://ly-budget-gql-dev-1075249966777.asia-east1.run.app/api/graphql
+# GraphQL API Configuration (required)
+GRAPHQL_ENDPOINT=https://ly-budget-gql-dev-702918025200.asia-east1.run.app/api/graphql
 
 # Authentication (if required)
 # API_KEY=your_api_key_here

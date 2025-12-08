@@ -9,7 +9,12 @@ class GraphQLClient:
     """Client for interacting with the Keystone GraphQL API."""
     
     def __init__(self):
-        self.endpoint = settings.graphql_endpoint
+        self.endpoint = (settings.graphql_endpoint or "").strip()
+        if not self.endpoint:
+            raise ValueError(
+                "GraphQL endpoint is not configured. "
+                "Please set the GRAPHQL_ENDPOINT environment variable."
+            )
         self.timeout = settings.api_timeout
         self.max_retries = settings.api_max_retries
         

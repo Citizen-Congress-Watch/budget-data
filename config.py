@@ -11,8 +11,8 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
     
-    # GraphQL API Configuration
-    graphql_endpoint: str = "https://ly-budget-gql-dev-1075249966777.asia-east1.run.app/api/graphql"
+    # GraphQL API Configuration (set via GRAPHQL_ENDPOINT env var)
+    graphql_endpoint: str = ""
     
     # Authentication (optional)
     api_key: Optional[str] = None

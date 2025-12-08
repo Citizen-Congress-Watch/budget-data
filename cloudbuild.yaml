@@ -26,7 +26,7 @@ steps:
       - 'managed'
       - '--allow-unauthenticated'
       - '--set-env-vars'
-      - 'GRAPHQL_ENDPOINT=https://ly-budget-gql-dev-1075249966777.asia-east1.run.app/api/graphql'
+      - 'GRAPHQL_ENDPOINT=https://ly-budget-gql-dev-702918025200.asia-east1.run.app/api/graphql'
 
 images:
   - 'gcr.io/$PROJECT_ID/budget-data-api'
